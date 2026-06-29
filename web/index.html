@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Play Reversi Bot, tune the search settings, and view live move metrics." />
+    <title>Reversi Bot</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <div class="app-container">
+      <aside class="glass-card controls-card">
+        <div class="brand-section">
+          <i class="fa-solid fa-circle-half-stroke brand-icon"></i>
+          <div>
+            <h2>Reversi Bot</h2>
+            <span>Board engine</span>
+          </div>
+        </div>
+
+        <hr class="card-divider" />
+
+        <div class="settings-group">
+          <h3><i class="fa-solid fa-gamepad icon"></i> Game Setup</h3>
+          
+          <div class="control-field">
+            <label for="playerColor">Play As</label>
+            <div class="select-wrapper">
+              <select id="playerColor">
+                <option value="black">Black (First Move)</option>
+                <option value="white">White</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+          <button id="restartBtn" class="btn btn-primary" onclick="restartGame()">
+            <i class="fa-solid fa-rotate-left"></i> Restart Game
+          </button>
+        </div>
+
+        <div class="settings-group">
+          <h3><i class="fa-solid fa-sliders icon"></i> Bot Settings</h3>
+
+          <div class="control-field">
+            <label for="searchAlgorithm">Search Algorithm</label>
+            <div class="select-wrapper">
+              <select id="searchAlgorithm">
+                <option value="0" selected>Alpha-Beta Pruning</option>
+                <option value="1">Monte Carlo Tree Search (MCTS)</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+
+          <div class="control-field">
+            <label for="evalHeuristic">Evaluation Heuristic</label>
+            <div class="select-wrapper">
+              <select id="evalHeuristic">
+                <option value="0">Coin Parity</option>
+                <option value="1">Corner Occupancy</option>
+                <option value="2">Corner Closeness</option>
+                <option value="3">Mobility</option>
+                <option value="4">Stability</option>
+                <option value="5">Frontier Discs</option>
+                <option value="6">Static Weight Matrix</option>
+                <option value="7" selected>Dynamic Phase Weights</option>
+              </select>
+              <i class="fa-solid fa-chevron-down select-arrow"></i>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="game-header glass-card">
+          <div class="player-panel black-panel">
+            <div class="disc-preview black-disc"></div>
+            <div class="player-info">
+              <span class="player-label">Black</span>
+              <span id="blackScore" class="score-value">2</span>
+            </div>
+          </div>
+
+          <div class="status-panel">
+            <h1 id="statusText">Your Turn</h1>
+          </div>
+
+          <div class="player-panel white-panel">
+            <div class="disc-preview white-disc"></div>
+            <div class="player-info">
+              <span class="player-label">White</span>
+              <span id="whiteScore" class="score-value">2</span>
+            </div>
+          </div>
+        </header>
+
+        <div class="board-wrapper">
+          <div id="board" class="game-board"></div>
+        </div>
+      </main>
+
+      <section class="glass-card metrics-card">
+        <div class="metrics-header">
+          <i class="fa-solid fa-chart-simple brand-icon"></i>
+          <h2>Move Stats</h2>
+        </div>
+
+        <hr class="card-divider" />
+
+        <div class="metric-tiles">
+          <div class="metric-tile">
+            <div class="tile-label"><i class="fa-solid fa-network-wired"></i> Nodes Visited</div>
+            <div id="metricNodes" class="tile-value">0</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="tile-label"><i class="fa-solid fa-layer-group"></i> Max Search Depth</div>
+            <div id="metricDepth" class="tile-value">0</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="tile-label"><i class="fa-solid fa-compass-drafting"></i> Position Score</div>
+            <div id="metricScore" class="tile-value">0.00</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="tile-label"><i class="fa-solid fa-stopwatch"></i> Execution Time</div>
+            <div id="metricTime" class="tile-value">0 ms</div>
+          </div>
+
+          <div class="metric-tile">
+            <div class="tile-label"><i class="fa-solid fa-gauge-high"></i> Search Speed</div>
+            <div id="metricSpeed" class="tile-value">0 n/s</div>
+          </div>
+        </div>
+
+        <div class="explanation-box">
+          <h4>About Heuristics</h4>
+          <p id="heuristicExplanation">Dynamic Phase Weights automatically adjusts weights for coin parity, mobility, corner occupancy, and stability depending on opening, midgame, or endgame phases.</p>
+        </div>
+      </section>
+    </div>
+
+    <script src="game.js"></script>
+    <script src="bot.js"></script>
+  </body>
+</html>
